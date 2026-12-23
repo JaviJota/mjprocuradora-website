@@ -17,5 +17,7 @@ export default defineConfig({
     tailwind(),
     sitemap({ filter: (page) => !page.includes('/404') }),
   ],
+  // iPads antiguos: compila `inset` y similares a CSS que entiende Safari 13
+  vite: { build: { cssTarget: ['safari13', 'chrome87', 'firefox78'] } },
   adapter: vercel()
 });

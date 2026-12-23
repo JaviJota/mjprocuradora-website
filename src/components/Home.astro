@@ -45,13 +45,35 @@ const pasos = [
   { title: "Seguimiento continuo", text: "Te mantengo informado del estado del asunto y te aviso con antelación de cada paso." },
 ];
 
+// Responde a quien busca "procurador" (forma genérica): mantén aquí esa palabra
+const necesidades = [
+  {
+    title: "Si eres particular o empresa",
+    text: "El abogado te defiende y el procurador te representa ante el juzgado: presenta los escritos, recibe las notificaciones y controla los plazos. En la mayoría de los procedimientos civiles y penales necesitas a los dos.",
+    href: "/areas-de-trabajo#preguntas",
+    link: "Cuándo es obligatorio el procurador",
+  },
+  {
+    title: "Si eres abogado",
+    text: "Si llevas un asunto en los juzgados de Córdoba y tu despacho está en otra ciudad, me ocupo de las gestiones ante el juzgado, las notificaciones y los embargos, y me coordino contigo.",
+    href: "/contacto",
+    link: "Consúltame tu asunto",
+  },
+  {
+    title: "Cuánto cuesta un procurador",
+    text: "Los derechos del procurador están regulados por un arancel oficial y dependen del tipo de procedimiento y de su cuantía. Cuéntame tu caso y te informo antes de empezar.",
+    href: "/contacto",
+    link: "Pregunta por tu caso",
+  },
+];
+
 const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand-brass-deep";
 ---
 
 <!-- Portada: texto + retrato en arco -->
 <section class="relative" aria-labelledby="hero-title">
   <div
-    class="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:px-8 lg:pb-28 lg:pt-12"
+    class="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-8 sm:px-6 md:grid-cols-[1.15fr_1fr] md:gap-10 lg:gap-20 lg:px-8 lg:pb-28 lg:pt-12"
   >
     <div class="hero-in">
       <!-- La palabra clave principal ("Procuradora en Córdoba") va dentro del h1, con estilo de antetítulo -->
@@ -61,14 +83,14 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
           Procuradora en Córdoba
         </span>
         <span
-          class="mt-6 block text-balance font-serif text-[2.75rem] font-normal leading-[1.04] tracking-tight text-brand-ink sm:text-6xl lg:text-7xl"
+          class="mt-6 block text-balance font-serif text-[2.75rem] font-normal leading-[1.04] tracking-tight text-brand-ink sm:text-6xl md:text-5xl lg:text-7xl"
         >
           Tu respaldo legal en cada paso <em class="italic text-brand-brass-deep">del camino</em>.
         </span>
       </h1>
       <p class="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-brand-muted">
-        Representación procesal y gestión de procedimientos judiciales en Córdoba y provincia, Sevilla, Málaga, Jaén y Granada, con trato directo y
-        seguimiento continuo de cada asunto.
+        Soy María José Carralero, procuradora de los tribunales. Si necesitas un procurador en Córdoba, me encargo de tu
+        representación procesal y de la gestión del procedimiento en la capital y la provincia, y también en Sevilla, Málaga, Jaén y Granada.
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
         <Button href="/contacto">
@@ -90,10 +112,10 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
       </dl>
     </div>
 
-    <div class="hero-in hero-in--late relative mx-auto w-full max-w-[19rem] sm:max-w-[26rem] lg:mr-0">
+    <div class="hero-in hero-in--late relative mx-auto w-full max-w-[19rem] sm:max-w-[26rem] md:mr-0">
       <!-- Marco de latón desplazado: da profundidad sin competir con la foto -->
       <div
-        class="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-3xl border border-brand-brass/60"
+        class="portrait-arch absolute inset-0 translate-x-4 translate-y-4 border border-brand-brass/60"
         aria-hidden="true"
       >
       </div>
@@ -101,15 +123,15 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
         src={portrait}
         alt="Retrato de María José Carralero Medina, procuradora en Córdoba"
         widths={[416, 832]}
-        sizes="(min-width: 1024px) 416px, (min-width: 640px) 416px, 90vw"
+        sizes="(min-width: 1024px) 416px, (min-width: 768px) 45vw, (min-width: 640px) 416px, 304px"
         loading="eager"
         fetchpriority="high"
-        class="relative aspect-[3/4] w-full rounded-t-full rounded-b-3xl object-cover shadow-[0_30px_60px_-20px_rgb(22_33_43/0.35)]"
+        class="portrait-arch relative aspect-[3/4] w-full object-cover shadow-[0_30px_60px_-20px_rgb(22_33_43/0.35)]"
       />
       <div
-        class="absolute -left-4 bottom-8 flex items-center gap-3 rounded-2xl bg-brand-paper/95 px-4 py-3 shadow-lg ring-1 ring-brand-ink/5 backdrop-blur sm:-left-10"
+        class="absolute -left-4 bottom-8 flex items-center gap-3 rounded-2xl bg-brand-paper px-4 py-3 shadow-lg ring-1 ring-brand-ink/5 sm:-left-10 md:left-4 md:right-4 lg:-left-10 lg:right-auto"
       >
-        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-sand">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-sand">
           <MapPin />
         </span>
         <span class="text-sm leading-tight">
@@ -201,7 +223,7 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
           Áreas de trabajo
         </p>
         <h2 id="areas" class="mt-5 max-w-xl text-balance font-serif text-4xl leading-tight text-brand-ink sm:text-5xl">
-          Procura integral, de principio a fin
+          Servicios de procurador, de principio a fin
         </h2>
       </div>
       <a
@@ -234,6 +256,32 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
       }
     </ul>
   </div>
+</section>
+
+<!-- ¿Buscas procurador? -->
+<section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:px-8 lg:pt-32" aria-labelledby="buscas-procurador">
+  <div data-reveal class="max-w-2xl">
+    <p class={eyebrow}>
+      <span class="h-px w-8 bg-brand-brass" aria-hidden="true"></span>
+      Tu representación en el juzgado
+    </p>
+    <h2 id="buscas-procurador" class="mt-5 text-balance font-serif text-4xl leading-tight text-brand-ink sm:text-5xl">
+      ¿Buscas un procurador en Córdoba?
+    </h2>
+  </div>
+  <ul class="mt-14 grid gap-10 md:grid-cols-3">
+    {
+      necesidades.map(({ title, text, href, link }, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 80}ms`} class="flex flex-col border-t border-brand-brass/60 pt-6">
+          <h3 class="font-serif text-2xl leading-snug text-brand-ink">{title}</h3>
+          <p class="mt-3 flex-grow leading-relaxed text-brand-muted">{text}</p>
+          <a href={href} class="mt-6 self-start font-semibold text-brand-ink underline decoration-brand-brass decoration-2 underline-offset-8">
+            {link}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
 <!-- Cómo trabajo -->
@@ -281,6 +329,11 @@ const eyebrow = "inline-flex items-center gap-3 text-sm font-semibold uppercase 
 <CtaBand />
 
 <style>
+  /* Arco: con rounded-t-full el navegador reduce a cero las esquinas inferiores */
+  .portrait-arch {
+    border-radius: 50% 50% 1.5rem 1.5rem / 37.5% 37.5% 1.5rem 1.5rem;
+  }
+
   /* Entrada de la portada al cargar: el retrato llega un poco después que el texto */
   .hero-in {
     animation: hero-in 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
