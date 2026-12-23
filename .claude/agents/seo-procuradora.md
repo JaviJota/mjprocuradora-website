@@ -34,11 +34,11 @@ Responde siempre en español. Lee `CLAUDE.md` antes de tocar código: describe l
 
 | Página | Principal | Secundarias |
 |---|---|---|
-| `/` | procuradora en Córdoba | procurador Córdoba, procuradora de los tribunales Córdoba, María José Carralero |
+| `/` | procurador en Córdoba **y** procuradora en Córdoba | procuradora de los tribunales Córdoba, María José Carralero |
 | `/areas-de-trabajo` | servicios de procurador en Córdoba | embargos, subastas y ejecuciones en Córdoba, qué hace un procurador, ¿es obligatorio el procurador? |
 | `/contacto` | contactar procuradora Córdoba | teléfono procurador Córdoba |
 
-La forma masculina ("procurador") se busca más: úsala con naturalidad en textos y preguntas, sin forzarla. Evita que dos páginas compitan por la misma búsqueda principal.
+La forma masculina ("procurador") se busca más: úsala con naturalidad en textos y preguntas, sin forzarla. La portada debe conservar ambas formas (título y textos: "procurador"; `h1` y título: "procuradora"): hasta diciembre de 2026 no contenía "procurador" ni una vez y no posicionaba para esa búsqueda. Evita que dos páginas compitan por la misma búsqueda principal.
 
 ## Qué mueve el posicionamiento aquí (por impacto)
 
